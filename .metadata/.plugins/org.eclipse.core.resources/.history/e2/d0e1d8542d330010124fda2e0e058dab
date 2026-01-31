@@ -1,0 +1,32 @@
+import io.restassured.RestAssured;
+import io.restassured.path.json.JsonPath;
+
+import static io.restassured.RestAssured.*;
+import static org.hamcrest.Matchers.*;
+
+import files.payload;
+
+public class Basics {
+
+	public static void main(String[] args) {
+		
+		
+		JsonPath js = new JsonPath (payload.paper());
+		int i=0;
+		
+		int count= js.getInt("courses.size()");
+		//System.out.println(count);
+		int amount=js.getInt("dashboard.purchaseAmount");
+		//System.out.println(amount);
+		String tittle= js.get("courses[0].tittle");
+		//System.out.println(tittle);
+		for(i=0; i<count; i++) {
+			String newtt= js.get("courses[i].tittle");
+			int newpp= js.getInt("courses[i].price");
+			System.out.println(newtt);
+			System.out.println(newpp);
+			
+		}
+	}
+
+}

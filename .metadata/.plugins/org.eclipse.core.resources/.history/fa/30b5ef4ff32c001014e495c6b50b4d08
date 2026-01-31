@@ -1,0 +1,23 @@
+import io.restassured.RestAssured;
+import static io.restassured.RestAssured.*;
+import static org.hamcrest.Matchers.*;
+
+import files.payload;
+
+public class Basics {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		//given - all input details
+		//when - submit the API
+		//Then- validate the response
+		
+		RestAssured.baseURI="https://eompm2w52y0goz0.m.pipedream.net";
+		given().log().all().queryParam("key", "justAkEy").header("Content-Type","application/json")
+		.body(payload.AddPlace()).when().post("api/place/add/json")
+		.then().log().all().assertThat().statusCode(200).body("owner_id", equalTo("o_0jILXdd"))
+		.header("Connection", "keep-alive");
+	}
+
+}
