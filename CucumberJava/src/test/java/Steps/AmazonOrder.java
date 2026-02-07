@@ -1,14 +1,22 @@
 package Steps;
 
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 
 public class AmazonOrder {
+	
+	WebDriver driver = new ChromeDriver();
 
 	@Given("Browser is open")
 	public void browser_is_open() {
-	    System.out.println("Open Chrome");
+	   driver.get("https://www.amazon.in/");
 	}
 
 	@Then("User is login to the page by giving username and password")
@@ -21,14 +29,14 @@ public class AmazonOrder {
 		System.out.println("Press Enter");
 	}
 
-	@Then("user go to Your order section")
-	public void user_go_to_your_order_section() {
-		System.out.println("Go to order section");
+	@Then("Search a phone")
+	public void Search_a_phone() {
+		driver.findElement(By.id("twotabsearchtextbox")).sendKeys("samsung");
 	}
 
-	@Then("Click on recent order")
-	public void click_on_recent_order() {
-		System.out.println("recent order===============");
+	@Then("Click on search button")
+	public void Click_on_search_buttonr() {
+		driver.findElement(By.id("nav-search-submit-button")).click();
 	}
 
 	@Then("Click on Buy again order")

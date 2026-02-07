@@ -4,10 +4,10 @@ Feature: Amazon Order feature
 		Given Browser is open
 		Then User is login to the page by giving username and password
 		And hit enter
-		Then user go to Your order section
+		Then Search a phone
 
-	Scenario: Amazon recent order
-		Then Click on recent order
+	Scenario: click on searcch
+		Then Click on search button
 		
 	Scenario: Amazon Buy again order
 		Then Click on Buy again order

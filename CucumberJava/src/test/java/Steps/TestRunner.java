@@ -7,7 +7,7 @@ import io.cucumber.junit.CucumberOptions;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-    features = "I:/NewSelenium/CucumberJava/src/test/resources/Features/BasicTag.feature",
+    features = "I:/NewSelenium/CucumberJava/src/test/resources/Features/Demo.feature",
     glue = "Steps",
     tags= "@Smoke",
     monochrome = true,

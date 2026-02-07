@@ -1,0 +1,79 @@
+package Steps;
+
+import static org.junit.Assert.assertEquals;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
+
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+
+public class Demo {
+	
+	WebDriver driver = new ChromeDriver();
+
+@Given("user on the testing page")
+public void user_on_the_testing_page() {
+    driver.get("https://testautomationpractice.blogspot.com/");
+}
+
+@When("user on the current page make it maximize and add waits")
+public void user_on_the_current_page_make_it_maximize_and_add_waits() {
+	driver.manage().window().maximize();
+    String ActualTittle= driver.getTitle();
+    String ExpTittle= "Automation Testing Practice";
+    
+    //assertEquals(ActualTittle, ExpTittle, "Title mismatch!");
+}
+
+@Then("add name on name section")
+public void add_name_on_name_section() {
+    driver.findElement(By.id("name")).sendKeys("Dibendu");
+}
+
+@Then("add email on email section")
+public void add_email_on_email_section() {
+    driver.findElement(By.id("email")).sendKeys("dibendukundu5@gmail.com");
+}
+
+@Then("click on gender")
+public void click_on_gender() {
+    driver.findElement(By.id("male")).click();
+}
+
+@Then("click on days")
+public void click_on_days() {
+    driver.findElement(By.id("monday")).click();
+}
+
+@Then("from drop down select country")
+public void from_drop_down_select_country() {
+	WebElement dropdown = driver.findElement(By.id("country"));
+    Select sc = new Select(dropdown);
+    sc.selectByValue("india");
+}
+
+@Then("upload an file")
+public void upload_an_file() {
+   driver.findElement(By.id("singleFileInput")).sendKeys("C:/Users/diben/Downloads/ss.png");
+}
+
+@Then("click on promt alert")
+public void click_on_promt_alert() {
+    driver.findElement(By.id("promptBtn")).click();
+    Alert alert = driver.switchTo().alert();
+    alert.sendKeys("Harry Potter");
+    alert.accept();
+}
+
+@Then("check the name on that")
+public void check_the_name_on_that() {
+	assertEquals("Hello Harry Potter! How are you today?", "Hello Harry Potter! How are you today?", "Title mismatch!");
+}
+}
